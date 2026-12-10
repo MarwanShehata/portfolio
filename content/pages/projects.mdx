@@ -5,42 +5,100 @@ description: I've built a lot of projects, apps and tools over the years.
 
 - [GitHub](https://github.com/MarwanShehata)
 - [My CV here](/MarwanShehata-CV.pdf)
-- [Download my full portfolio](/MarwanShehata-Portfolio.pdf)
+- [Web development portfolio (PDF)](/MarwanShehata-Portfolio.pdf)
 - [Download my management portfolio](/MarwanShehata-Management-Portfolio.pdf)
 - [LinkedIn](https://www.linkedin.com/in/marwanshehata)
 
+Everything below is live. Screenshots and a longer write-up of the web projects are in the [web development portfolio (PDF)](/MarwanShehata-Portfolio.pdf).
+
 <Card
-  title="Noisette Bakery - Freelance Project"
+  title="DayBoard — a personal page for one day"
+  href="https://dayboard-marwanshehatas-projects.vercel.app"
+>
+  One page for today: profile, calendar, habits, a horoscope, a tarot card, a
+  dice roll and a news feed. The feed is the part I care about. Every story
+  carries four weights (my interests, my feedback on that topic, the source,
+  how fresh it is), the cards show those weights, and when I mark something
+  interesting the page tells me how many stories moved.
+
+  I built it as the technical task in an interview process for CashFactories,
+  in a day: Next.js 15 App Router, React 19, strict TypeScript, state in a
+  versioned localStorage store, one server route that normalises eight public
+  RSS feeds, and Vitest over the ranking and date logic.
+
+  Code: github.com/MarwanShehata/dayboard
+</Card>
+
+<Card
+  title="Weird Playlists"
+  href="https://marwanshehata.github.io/weird-playlists/"
+>
+  Playlists with themes that make no sense until you read the tracklist. The
+  page shows three of them at random, with the artwork, the description and
+  every track with its length.
+
+  There is no Spotify API key and no backend. A Node script snapshots each
+  playlist's public page and the artwork for its first thirty tracks into JSON,
+  and the page itself is plain DOM bundled with Vite and served from GitHub
+  Pages. Inspired by r/weirdspotifyplaylists.
+
+  Code: github.com/MarwanShehata/weird-playlists
+</Card>
+
+<Card
+  title="This portfolio — marwanshehata.is-a.dev"
+  href="https://marwanshehata.is-a.dev/"
+>
+  The site you are reading. Next.js 15 with the App Router, TypeScript, Tailwind
+  CSS and MDX for the content, a contact form with React Email and Resend, rate
+  limiting on Upstash Redis, and a blog with reading time, RSS and generated OG
+  images. It also hosts my CV and the portfolio PDFs.
+
+  Most of what I know about actually shipping came from keeping this one alive.
+
+  Code: github.com/MarwanShehata/portfolio
+</Card>
+
+<Card title="TabVista — a personal dashboard" href="https://tabvista.onrender.com/">
+  My first real JavaScript project, and still up. A start page with a clock and
+  a greeting, weather by geolocation, a quote, a background from Unsplash and a
+  task list that survives a reload. Vanilla JavaScript with class-based modules
+  and localStorage, on top of three public APIs.
+
+  No framework and no build step. It is the project that taught me why React
+  exists.
+</Card>
+
+<Card
+  title="Noisette Bakery — freelance project"
   href="https://noisette-bakery.onrender.com/"
 >
-  Visit Repo: https://github.com/MarwanShehata/noisette-bakery
+  A bakery site for a client: menu, product cards with prices and categories,
+  contact and ordering. Designed in Figma, then built by hand with vanilla HTML,
+  CSS and JavaScript. The menu grid and the image cards are the parts I am
+  happiest with.
+
+  Code: github.com/MarwanShehata/noisette-bakery
 </Card>
+
 <Card
   title="Clipped Video with Text (Responsive)"
-  href="https://mst-clipped-video.vercel.app "
+  href="https://mst-clipped-video.vercel.app"
 >
-  - Playing with clipped videos
+  A layout experiment: a video clipped to a shape, with text that sits in the
+  cut-out and stays readable as the viewport changes.
 </Card>
+
 <Card
   title="Auto Apply for Jobs on Joblum"
   href="https://greasyfork.org/scripts/536237/"
 >
-  - I was desperate to get a job, so I built this script to auto apply
-  for jobs on a job board called Joblum.
-</Card>
-<Card
-  title="TabVista: Personal Dashboard Web App"
-  href="https://tabvista.onrender.com/"
->
-  - Designed and developed a personal dashboard web app using HTML, CSS, and
-  Vanilla JavaScript. - Created a responsive layout with multiple blocks and
-  implemented a Todo App.
-  {/* - Worked with APIs using `fetch()` and implemented `localStorage` with DOM manipulation. */}
-  - Developed a well-structured and engaging layout with a focus on mobile-first
-  design and cross-browser compatibility.
+  I was applying to a lot of jobs and got tired of the same form, so I wrote a
+  userscript that fills and submits Joblum applications for me. Still the most
+  personal thing on this page.
 </Card>
 
-<Card title="Hathor" href="">
-  - Currently establishing Hathor, a web development company, and creating its
-  website with Next.js
+<Card title="Hathor">
+  A web development company I am starting, with its own site in Next.js. Not
+  public yet.
 </Card>
