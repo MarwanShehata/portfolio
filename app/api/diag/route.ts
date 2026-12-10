@@ -13,30 +13,51 @@ export const GET = async (request: Request) => {
 		return new NextResponse('Not found', { status: 404 })
 	}
 
-	const domains = await resend.domains.list()
-	const audiences = await resend.audiences.list()
-
 	const audienceId = env.RESEND_AUDIENCE_ID
-	const contacts = audienceId
-		? await resend.contacts.list({ audienceId })
-		: { data: null, error: 'no audience id' }
 
-	const sendTo = url.searchParams.get('send')
-	const send = sendTo
-		? await resend.emails.send({
-				from: 'onboarding@resend.dev',
-				to: sendTo,
-				subject: 'diag',
-				html: 'diag',
-			})
-		: null
+	if (!audienceId) {
+		return NextResponse.json({ error: 'no audience id' })
+	}
+
+	const remove = url.searchParams.get('delete')
+	const cleanup = url.searchParams.get('cleanup')
+
+	const removed: string[] = []
+
+	if (remove) {
+		const result = await resend.contacts.remove({ audienceId, email: remove })
+		removed.push(`${remove}:${result.error ? result.error.message : 'deleted'}`)
+	}
+
+	if (cleanup) {
+		const all = await resend.contacts.list({ audienceId })
+		for (const contact of all.data?.data ?? []) {
+			if (contact.email.startsWith('instinct-test')) {
+				const result = await resend.contacts.remove({
+					audienceId,
+					email: contact.email,
+				})
+				removed.push(
+					`${contact.email}:${result.error ? result.error.message : 'deleted'}`,
+				)
+			}
+		}
+	}
+
+	const domains = await resend.domains.list()
+	const contacts = await resend.contacts.list({ audienceId })
 
 	return NextResponse.json({
-		domains: domains.data ?? domains.error,
-		audiences: audiences.data ?? audiences.error,
-		audienceId: audienceId ? `${audienceId.slice(0, 4)}...${audienceId.slice(-4)}` : null,
-		contacts: contacts.data ?? contacts.error,
+		domains: (domains.data?.data ?? []).map((d) => ({
+			name: d.name,
+			status: d.status,
+		})),
+		removed,
+		contacts: (contacts.data?.data ?? []).map((c) => ({
+			email: c.email,
+			unsubscribed: c.unsubscribed,
+		})),
 		resendTo: env.RESEND_TO,
-		send,
+		mailingFrom: env.MAILING_FROM ?? null,
 	})
 }
