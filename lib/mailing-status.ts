@@ -8,6 +8,15 @@ export type ConfirmResult = 'confirmed' | 'already' | 'expired' | 'error'
 
 export type UnsubscribeResult = 'unsubscribed' | 'invalid' | 'error'
 
+// The audience is small, so one list call is cheaper than juggling the
+// different contact-lookup shapes the Resend SDK has had.
+const findContact = async (audience: string, email: string) => {
+	const contacts = await resend.contacts.list({ audienceId: audience })
+	const list = contacts.data?.data ?? []
+
+	return list.find((contact) => contact.email.toLowerCase() === email) ?? null
+}
+
 export const confirmSubscription = async (
 	token: string | undefined,
 ): Promise<ConfirmResult> => {
@@ -21,16 +30,16 @@ export const confirmSubscription = async (
 		return 'expired'
 	}
 
-	const existing = await resend.contacts.get({ audienceId, email })
+	const existing = await findContact(audienceId, email)
 
-	if (existing.data) {
-		if (!existing.data.unsubscribed) {
-			return 'already'
-		}
+	if (existing && !existing.unsubscribed) {
+		return 'already'
+	}
 
+	if (existing) {
 		const updated = await resend.contacts.update({
 			audienceId,
-			email,
+			id: existing.id,
 			unsubscribed: false,
 		})
 
@@ -59,15 +68,19 @@ export const unsubscribeContact = async (
 		return 'invalid'
 	}
 
-	const existing = await resend.contacts.get({ audienceId, email })
+	const existing = await findContact(audienceId, email)
 
-	if (existing.error) {
+	if (!existing) {
 		return 'invalid'
+	}
+
+	if (existing.unsubscribed) {
+		return 'unsubscribed'
 	}
 
 	const updated = await resend.contacts.update({
 		audienceId,
-		email,
+		id: existing.id,
 		unsubscribed: true,
 	})
 

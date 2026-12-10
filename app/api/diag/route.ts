@@ -26,22 +26,27 @@ export const GET = async (request: Request) => {
 
 	const removed: string[] = []
 
+	const allContacts = await resend.contacts.list({ audienceId })
+	const contactList = allContacts.data?.data ?? []
+
+	const removeByEmail = async (email: string) => {
+		const match = contactList.find((c) => c.email.toLowerCase() === email.toLowerCase())
+		if (!match) {
+			removed.push(`${email}:not found`)
+			return
+		}
+		const result = await resend.contacts.remove({ audienceId, id: match.id })
+		removed.push(`${email}:${result.error ? result.error.message : 'deleted'}`)
+	}
+
 	if (remove) {
-		const result = await resend.contacts.remove({ audienceId, email: remove })
-		removed.push(`${remove}:${result.error ? result.error.message : 'deleted'}`)
+		await removeByEmail(remove)
 	}
 
 	if (cleanup) {
-		const all = await resend.contacts.list({ audienceId })
-		for (const contact of all.data?.data ?? []) {
+		for (const contact of contactList) {
 			if (contact.email.startsWith('instinct-test')) {
-				const result = await resend.contacts.remove({
-					audienceId,
-					email: contact.email,
-				})
-				removed.push(
-					`${contact.email}:${result.error ? result.error.message : 'deleted'}`,
-				)
+				await removeByEmail(contact.email)
 			}
 		}
 	}
