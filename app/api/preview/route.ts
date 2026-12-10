@@ -10,8 +10,8 @@ import {
 } from '@/app/actions/emails/post-email'
 import { confirmUrl, mailingFrom, unsubscribeUrl } from '@/lib/mailing'
 import { resend } from '@/lib/resend'
-import { render } from '@react-email/render'
 import { NextResponse } from 'next/server'
+import { renderToStaticMarkup } from 'react-dom/server'
 
 export const dynamic = 'force-dynamic'
 
@@ -51,8 +51,8 @@ export const GET = async (request: Request) => {
 
 	const html =
 		which === 'confirm'
-			? await render(ConfirmSubscriptionEmail({ confirmUrl: confirmLink }))
-			: await render(PostEmail(samplePost))
+			? `<!DOCTYPE html>${renderToStaticMarkup(ConfirmSubscriptionEmail({ confirmUrl: confirmLink }))}`
+			: `<!DOCTYPE html>${renderToStaticMarkup(PostEmail(samplePost))}`
 
 	if (!to) {
 		return new NextResponse(html, {
