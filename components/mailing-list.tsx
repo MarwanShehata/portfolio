@@ -21,13 +21,13 @@ export const MailingList = () => {
 		if (state.message) {
 			toast.success(state.message)
 		}
-	}, [state.message])
+	}, [state])
 
 	useEffect(() => {
 		if (state.error) {
 			toast.error(state.error)
 		}
-	}, [state.error])
+	}, [state])
 
 	return (
 		<Form.Root action={formAction} className='relative my-3'>
