@@ -34,11 +34,7 @@ const HomePage = () => (
 					Marwan Shehata
 				</p>
 				<p className='text-foreground-lighter text-sm leading-normal'>
-					Frontend Web Developer, currently at{' '}
-					<a href='https://site.takhz.in/' aria-label='Euclid website'>
-						Euclid
-					</a>
-					.
+					Frontend Web Developer. React, Next.js and TypeScript.
 				</p>
 			</div>
 		</Section>
