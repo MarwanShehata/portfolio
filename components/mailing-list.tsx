@@ -36,7 +36,7 @@ export const MailingList = () => {
 				label='Email address'
 				name='email'
 				type='email'
-				placeholder='jane@acme.com'
+				placeholder='MarwanShehata@outlook.com'
 				pattern={emailRegex.source}
 				className='pr-8'
 				required
