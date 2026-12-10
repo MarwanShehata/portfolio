@@ -39,14 +39,23 @@ export const contact = async (
 	const head = await headers()
 
 	const ip = head.get('x-forwarded-for')
-	const redis = Redis.fromEnv()
-	const ratelimit = new Ratelimit({
-		redis,
-		// rate limit to 10 requests per hour
-		limiter: Ratelimit.slidingWindow(10, '1h'),
-	})
 
-	const { success } = await ratelimit.limit(`ratelimit_${ip}`)
+	let success = true
+
+	try {
+		const redis = Redis.fromEnv()
+		const ratelimit = new Ratelimit({
+			redis,
+			// rate limit to 10 requests per hour
+			limiter: Ratelimit.slidingWindow(10, '1h'),
+		})
+
+		const limited = await ratelimit.limit(`ratelimit_${ip}`)
+		success = limited.success
+	} catch (error) {
+		// The limiter is a nice-to-have; a dead Redis must not break the form.
+		console.error('contact: rate limit unavailable', error)
+	}
 
 	if (!success) {
 		return {

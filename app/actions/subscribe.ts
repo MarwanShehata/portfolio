@@ -24,14 +24,20 @@ const withinRateLimit = async () => {
 	const head = await headers()
 	const ip = head.get('x-forwarded-for')?.split(',')[0]?.trim() ?? 'unknown'
 
-	const ratelimit = new Ratelimit({
-		redis: Redis.fromEnv(),
-		limiter: Ratelimit.slidingWindow(5, '1h'),
-	})
+	try {
+		const ratelimit = new Ratelimit({
+			redis: Redis.fromEnv(),
+			limiter: Ratelimit.slidingWindow(5, '1h'),
+		})
 
-	const { success } = await ratelimit.limit(`subscribe:${ip}`)
+		const { success } = await ratelimit.limit(`subscribe:${ip}`)
 
-	return success
+		return success
+	} catch (error) {
+		// A broken limiter must not block signups.
+		console.error('subscribe: rate limit unavailable', error)
+		return true
+	}
 }
 
 // Double opt-in: the address is not added to the audience here. It gets a
